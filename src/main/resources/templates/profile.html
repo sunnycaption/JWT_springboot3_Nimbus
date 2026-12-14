@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Profile - Spring Boot 3 Nimbus JWT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+</head>
+<body class="bg-light">
+<div class="container py-5" style="min-height: 100vh;">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4 p-md-5 text-center">
+                    <span class="badge bg-success-subtle text-success mb-3 px-3 py-2 rounded-pill">
+                        Authenticated via Nimbus JWT &amp; DB Token Store
+                    </span>
+
+                    <div class="mb-3">
+                        <img id="images" src="/images/default-avatar.svg" alt="Avatar"
+                             class="rounded-circle border shadow-sm"
+                             style="width: 110px; height: 110px; object-fit: cover;">
+                    </div>
+
+                    <h4 id="profile" class="fw-bold mb-1">Đang tải thông tin...</h4>
+                    <p id="profileEmail" class="text-muted mb-3"></p>
+
+                    <div id="profileAlert" class="alert d-none text-start" role="alert"></div>
+
+                    <div class="bg-light rounded-3 p-3 text-start mb-4 small">
+                        <div class="mb-2">
+                            <span class="fw-semibold">Access Token:</span>
+                            <code id="accessTokenPreview" class="d-block text-truncate text-primary"></code>
+                        </div>
+                        <div>
+                            <span class="fw-semibold">Refresh Token:</span>
+                            <code id="refreshTokenPreview" class="d-block text-truncate text-secondary"></code>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <button id="RefreshTokenBtn" type="button" class="btn btn-outline-primary">
+                            Làm mới Token
+                        </button>
+                        <button id="Logout" type="button" class="btn btn-danger">
+                            Đăng xuất (Revoke Token)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="/js/mainjs.js"></script>
+</body>
+</html>
